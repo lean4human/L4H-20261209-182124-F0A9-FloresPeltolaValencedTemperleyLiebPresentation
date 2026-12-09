@@ -1,0 +1,148 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q\\in\\mathbb C^\\times$, let $m\\ge 0$ be an integer, and take positive integers $k_1,\\ldots,k_{m+1}$ with $\\max_j k_j<\\bar{\\mathfrak p}(q)$. Set",
+      "id": "parameter-and-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℂ, q ≠ 0 → ∀ (m : ℕ) (k : Fin (m + 1) → ℕ),\n    (∀ i, 0 < k i ∧ (k i : ℕ∞) < FloresPeltolaValenced.pbar q) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\bar{\\mathfrak p}(q)=\\infty$ for $q=\\pm1$ or when $q^2$ has infinite multiplicative order. In every other case $\\bar{\\mathfrak p}(q)$ is the multiplicative order of $q^2$.",
+      "id": "root-order",
+      "lean_fragment": "noncomputable def FloresPeltolaValenced.pbar (q : ℂ) : ℕ∞ :=\n  if q = 1 ∨ q = -1 then ⊤ else\n    if orderOf (q ^ 2) = 0 then ⊤ else (orderOf (q ^ 2) : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\varsigma=(k_1,1,1,k_2,1,1,\\ldots,k_m,1,1,k_{m+1})=(s_1,\\ldots,s_d),\n\\qquad d=3m+1 .\n$$\nThus two entries of size one separate successive $k_j$. Write $\\nu=-q-q^{-1}$, $n=\\sum_{i=1}^d s_i$, and $P_\\varsigma$ for the composite Jones–Wenzl projector in $\\mathrm{TL}_n(\\nu)$.",
+      "id": "multiindex",
+      "lean_fragment": "/-- Two entries of size one separate successive specified sizes. -/\ndef FloresPeltolaValenced.sizes (m : ℕ) (k : Fin (m + 1) → ℕ) : List ℕ :=\n  List.ofFn fun i : Fin (3 * m + 1) =>\n    if i.val % 3 = 0 then k ⟨i.val / 3, by omega⟩ else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\ge1$ the quantum integer is $[a]_q=\\sum_{j=0}^{a-1}q^{a-1-2j}$, with $[0]_q=0$. This convention includes $q=\\pm1$. The denominators $[s]_q$ in the specified parameters are nonzero under the size bound. The numerator $[s+1]_q$ may be zero.",
+      "id": "quantum-integers",
+      "lean_fragment": "/-- The Laurent polynomial for the quantum integer. -/\nnoncomputable def FloresPeltolaValenced.qint (q : ℂ) (k : ℕ) : ℂ :=\n  ∑ j ∈ Finset.range k, q ^ ((k : ℤ) - 1 - 2 * (j : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary complex Temperley–Lieb algebra $\\mathrm{TL}_n(\\nu)$ has generators $U_1,\\ldots,U_{n-1}$ with the defining relations $U_i^2=\\nu U_i$, $U_iU_jU_i=U_i$ for $|i-j|=1$, and $U_iU_j=U_jU_i$ for $|i-j|>1$.",
+      "id": "ordinary-temperley-lieb",
+      "lean_fragment": "def FloresPeltolaValenced.tlRel (n : ℕ) (ν : ℂ)\n    (x y : FreeAlgebra ℂ (Fin (n - 1))) : Prop :=\n  (∃ i : Fin (n - 1),\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ i ∧ y = ν • FreeAlgebra.ι ℂ i) ∨\n  (∃ i j : Fin (n - 1), (i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ j * FreeAlgebra.ι ℂ i ∧\n    y = FreeAlgebra.ι ℂ i) ∨\n  (∃ i j : Fin (n - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ j ∧\n    y = FreeAlgebra.ι ℂ j * FreeAlgebra.ι ℂ i)\n\nabbrev FloresPeltolaValenced.TL (n : ℕ) (ν : ℂ) :=\n  RingQuot (FloresPeltolaValenced.tlRel n ν)\n\nnoncomputable def FloresPeltolaValenced.tlGen (n : ℕ) (ν : ℂ) (i : ℕ) :\n    FloresPeltolaValenced.TL n ν :=\n  if h : 1 ≤ i ∧ i < n then\n    RingQuot.mkAlgHom ℂ (FloresPeltolaValenced.tlRel n ν)\n      (FreeAlgebra.ι ℂ ⟨i - 1, by omega⟩)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The embedded projector of size $s$ at offset $b$ starts from $P_1^{[b]}=1$. Its recursion for $1\\le a<s$ is\n$$\nP_{a+1}^{[b]}=P_a^{[b]}+\\frac{[a]_q}{[a+1]_q}P_a^{[b]}U_{b+a}P_a^{[b]} .\n$$",
+      "id": "box-projector",
+      "lean_fragment": "noncomputable def FloresPeltolaValenced.projector (q : ℂ) (n offset size : ℕ) :\n    FloresPeltolaValenced.TL n (-q - q⁻¹) :=\n  Nat.rec 1 (fun k p => p +\n    (FloresPeltolaValenced.qint q k / FloresPeltolaValenced.qint q (k + 1)) •\n    (p * FloresPeltolaValenced.tlGen n (-q - q⁻¹) (offset + k) * p)) size",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The composite $P_\\varsigma$ is the product of the embedded projectors of sizes $s_i$ at offsets $b_i=\\sum_{j<i}s_j$.",
+      "id": "composite-projector",
+      "lean_fragment": "noncomputable def FloresPeltolaValenced.composite (q : ℂ) (σ : List ℕ) :\n    FloresPeltolaValenced.TL σ.sum (-q - q⁻¹) :=\n  ((List.range σ.length).map fun i =>\n    FloresPeltolaValenced.projector q σ.sum (σ.take i).sum (σ[i]?.getD 0)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_i u_j u_i &= u_i && (|i-j|=1,\\ s_i=s_{i+1}=1),\\\\",
+      "id": "adjacent-cubic",
+      "lean_fragment": "  (∃ i j : Fin (σ.length - 1), (i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    s i.val = 1 ∧ s (i.val + 1) = 1 ∧\n    x = u i * u j * u i ∧ y = u i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_i u_{i+1}u_i-u_{i+1}u_i u_{i+1}\n  &=\\lambda_{s_{i+1}}(u_i-u_{i+1}) && (1\\le i\\le d-2,\\ s_i=s_{i+2}=1),\\\\",
+      "id": "deformed-cubic",
+      "lean_fragment": "  (∃ i j : Fin (σ.length - 1), i.val + 1 = j.val ∧\n    s i.val = 1 ∧ s (j.val + 1) = 1 ∧\n    x = u i * u j * u i - u j * u i * u j ∧\n    y = (1 / (quantumInteger (s j.val)) ^ 2) • (u i - u j)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_i^2 &= \\mu_{\\max(s_i,s_{i+1})}u_i && (1\\le i<d),\\\\",
+      "id": "quadratic",
+      "lean_fragment": "  (∃ i : Fin (σ.length - 1),\n    let r := max (s i.val) (s (i.val + 1))\n    x = u i * u i ∧ y = (-(quantumInteger (r + 1) / quantumInteger r)) • u i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_i u_j &= u_j u_i && (|i-j|>1).",
+      "id": "distant-commutation",
+      "lean_fragment": "  (∃ i j : Fin (σ.length - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n    x = u i * u j ∧ y = u j * u i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $s\\in\\{1,k_1,\\ldots,k_{m+1}\\}$ use\n$$\n\\mu_s=-\\frac{[s+1]_q}{[s]_q},\\qquad \\lambda_s=\\frac{1}{[s]_q^2}.\n$$",
+      "id": "coefficient-specialization",
+      "lean_fragment": "  let quantumInteger := FloresPeltolaValenced.qint q\n  (∃ i j : Fin (σ.length - 1), (i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    s i.val = 1 ∧ s (i.val + 1) = 1 ∧\n    x = u i * u j * u i ∧ y = u i) ∨\n  (∃ i j : Fin (σ.length - 1), i.val + 1 = j.val ∧\n    s i.val = 1 ∧ s (j.val + 1) = 1 ∧\n    x = u i * u j * u i - u j * u i * u j ∧\n    y = (1 / (quantumInteger (s j.val)) ^ 2) • (u i - u j)) ∨\n  (∃ i : Fin (σ.length - 1),\n    let r := max (s i.val) (s (i.val + 1))\n    x = u i * u i ∧ y = (-(quantumInteger (r + 1) / quantumInteger r)) • u i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $A_\\varsigma(\\lambda,\\mu)$ always isomorphic as a unital complex algebra to the Jones–Wenzl diagram algebra\n$$\n\\mathrm{JW}_\\varsigma(\\nu)=P_\\varsigma\\mathrm{TL}_n(\\nu)P_\\varsigma\n$$\nwith unit $P_\\varsigma$?",
+      "id": "corner-isomorphism",
+      "lean_fragment": "/-- The existence of a unital complex algebra isomorphism onto the projector corner. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℂ, q ≠ 0 → ∀ (m : ℕ) (k : Fin (m + 1) → ℕ),\n    (∀ i, 0 < k i ∧ (k i : ℕ∞) < FloresPeltolaValenced.pbar q) →\n    let σ := FloresPeltolaValenced.sizes m k\n    let p := FloresPeltolaValenced.composite q σ\n    ∃ f : FloresPeltolaValenced.Presentation q σ →ₗ[ℂ]\n        FloresPeltolaValenced.TL σ.sum (-q - q⁻¹),\n      f 1 = p ∧\n      Function.Injective f ∧\n      (∀ a b, f (a * b) = f a * f b) ∧\n      (∀ z, (∃ a, f a = z) ↔ ∃ t, p * t * p = z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51866050797a9cb942ae99689ee0b3069c2b6d88",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the authors’ family of finite sequences with two inserted ones per gap. It asks for a unital complex algebra isomorphism from the specialized presentation with four relation families onto the Jones–Wenzl corner.",
+      "credit": "Steven M. Flores and Eveliina Peltola pose the expectation on p. 9 of arXiv:1811.12364v2. Their Proposition 1.3(1) gives the diagram relations and their Theorem 1.1(1) gives generation under the strict total-strand bound. They suggest a further dimension argument for completeness in that range.",
+      "motivation": "Individual size bounds let the Jones–Wenzl projectors exist even at roots of unity where the total number of strands reaches the order threshold. The proposed presentation would describe the resulting corners through local relations.",
+      "statement": "Let $q\\in\\mathbb C^\\times$, let $m\\ge 0$ be an integer, and take positive integers $k_1,\\ldots,k_{m+1}$ with $\\max_j k_j<\\bar{\\mathfrak p}(q)$. Set\n$$\n\\varsigma=(k_1,1,1,k_2,1,1,\\ldots,k_m,1,1,k_{m+1})=(s_1,\\ldots,s_d),\n\\qquad d=3m+1 .\n$$\nThus two entries of size one separate successive $k_j$. Write $\\nu=-q-q^{-1}$, $n=\\sum_{i=1}^d s_i$, and $P_\\varsigma$ for the composite Jones–Wenzl projector in $\\mathrm{TL}_n(\\nu)$.\n\nLet $A_\\varsigma(\\lambda,\\mu)$ be the unital associative complex algebra on $u_1,\\ldots,u_{d-1}$ with the following defining relations. The indices $i,j$ for generators range from $1$ to $d-1$.\n\n$$\n\\begin{aligned}\nu_i u_j u_i &= u_i && (|i-j|=1,\\ s_i=s_{i+1}=1),\\\\\nu_i u_{i+1}u_i-u_{i+1}u_i u_{i+1}\n  &=\\lambda_{s_{i+1}}(u_i-u_{i+1}) && (1\\le i\\le d-2,\\ s_i=s_{i+2}=1),\\\\\nu_i^2 &= \\mu_{\\max(s_i,s_{i+1})}u_i && (1\\le i<d),\\\\\nu_i u_j &= u_j u_i && (|i-j|>1).\n\\end{aligned}\n$$\n\nFor every $s\\in\\{1,k_1,\\ldots,k_{m+1}\\}$ use\n$$\n\\mu_s=-\\frac{[s+1]_q}{[s]_q},\\qquad \\lambda_s=\\frac{1}{[s]_q^2}.\n$$\nIs $A_\\varsigma(\\lambda,\\mu)$ always isomorphic as a unital complex algebra to the Jones–Wenzl diagram algebra\n$$\n\\mathrm{JW}_\\varsigma(\\nu)=P_\\varsigma\\mathrm{TL}_n(\\nu)P_\\varsigma\n$$\nwith unit $P_\\varsigma$?",
+      "title": "Flores–Peltola’s presentation conjecture for a family of valenced Temperley–Lieb algebras"
+    },
+    "zh": {
+      "contribution": "目标固定相邻指定盒之间恰插入两个 1 的序列族，问按指定量子系数和四类关系定义的复代数是否总与 Jones–Wenzl 角代数含幺同构。",
+      "credit": "Steven M. Flores 和 Eveliina Peltola 于 arXiv:1811.12364v2 第 9 页提出这一预期。命题 1.3(1) 给出图代数中的局部关系，定理 1.1(1) 在严格总股数界下给出生成性。作者指出该范围的完整呈示还需要维数论证。",
+      "motivation": "在单位根情形，逐盒界允许总股数达到或超过阶数界，同时各 Jones–Wenzl 投影元仍有定义。猜想用显式局部关系来描述相应角代数。",
+      "statement": "设 $q\\in\\mathbb C^\\times$，令 $m\\ge 0$ 为整数，并取满足 $\\max_j k_j<\\bar{\\mathfrak p}(q)$ 的正整数 $k_1,\\ldots,k_{m+1}$。令\n$$\n\\varsigma=(k_1,1,1,k_2,1,1,\\ldots,k_m,1,1,k_{m+1})=(s_1,\\ldots,s_d),\n\\qquad d=3m+1 .\n$$\n也就是每两个相邻的 $k_j$ 之间插入两个 1。记 $\\nu=-q-q^{-1}$、$n=\\sum_{i=1}^d s_i$，并记 $P_\\varsigma$ 为 $\\mathrm{TL}_n(\\nu)$ 中的复合 Jones–Wenzl 投影元。\n\n设 $A_\\varsigma(\\lambda,\\mu)$ 是以 $u_1,\\ldots,u_{d-1}$ 为生成元、以下列等式为定义关系的含幺复结合代数。生成元下标 $i,j$ 的范围均为 $1$ 至 $d-1$。\n\n$$\n\\begin{aligned}\nu_i u_j u_i &= u_i && (|i-j|=1,\\ s_i=s_{i+1}=1),\\\\\nu_i u_{i+1}u_i-u_{i+1}u_i u_{i+1}\n  &=\\lambda_{s_{i+1}}(u_i-u_{i+1}) && (1\\le i\\le d-2,\\ s_i=s_{i+2}=1),\\\\\nu_i^2 &= \\mu_{\\max(s_i,s_{i+1})}u_i && (1\\le i<d),\\\\\nu_i u_j &= u_j u_i && (|i-j|>1).\n\\end{aligned}\n$$\n\n对每个 $s\\in\\{1,k_1,\\ldots,k_{m+1}\\}$，取\n$$\n\\mu_s=-\\frac{[s+1]_q}{[s]_q},\\qquad \\lambda_s=\\frac{1}{[s]_q^2}.\n$$\n作为含幺复代数，$A_\\varsigma(\\lambda,\\mu)$ 是否总与以下以 $P_\\varsigma$ 为单位元的 Jones–Wenzl 图代数同构？\n$$\n\\mathrm{JW}_\\varsigma(\\nu)=P_\\varsigma\\mathrm{TL}_n(\\nu)P_\\varsigma\n$$",
+      "title": "Flores–Peltola 关于一族赋价 Temperley–Lieb 代数的呈示猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182124-F0A9-FloresPeltolaValencedTemperleyLiebPresentation",
+  "review_scope": {
+    "boundary_cases": "The exceptional q=±1 have infinite modified bound. The zero-insertion case has one positive box and no generators. At a finite order the coefficient numerator may vanish, and the divisors at admissible box sizes remain nonzero.",
+    "correspondence": {
+      "conclusion": "A complex-linear and multiplicative injection maps the domain unit to the composite projector and has image exactly the corner. Such an injection is equivalent to the requested unital complex algebra isomorphism.",
+      "correspondence": "One-based generator labels correspond to Fin indices shifted by one. The ordinary and valenced relations match their paper counterparts, and the Laurent quantum integers give the required specialization.",
+      "definitions": "Equations (1.6)–(1.8) define the ordinary presentation, (1.13)–(1.15) set the parameter conventions, (1.23) gives the projector recursion and (1.27)–(1.30) give the sizes and corner.",
+      "hypotheses": "The input consists of a nonzero complex q and arbitrary positive prescribed sizes with two ones inserted in each gap. Each prescribed size is strictly below the modified order threshold.",
+      "reviewer": "site-review-sQ5Vd9jagpUHq13oWRrb3lp8mDrvFe_XBa23wciR_ns",
+      "scope": "The p. 9 conjecture concerns the specific sequence family and the existence of an isomorphism. The p. 8 Conjecture 1.2 concerns the proposed generators for general sequences. The strict total-strand bound is used for the published generation theorem.",
+      "source_statement": "The frozen statement captures the expectation on p. 9 of arXiv:1811.12364v2, §1.D, from (1.48) through (1.54) and the isomorphism sentence immediately after the specialization."
+    },
+    "dependencies": "The mathematical correspondence uses the ordinary Temperley–Lieb diagram presentation, the quantum integer identities and Jones–Wenzl projector recursion. The Lean statement uses Mathlib’s free algebra, ring quotient and linear map constructions.",
+    "domains": "Parameters and scalars lie in the complex numbers. Sizes, offsets and sequence lengths are natural numbers and the order bound lies in the extended naturals.",
+    "nonvacuity": "The instance q=1 and k=(1) meets all conditions. For q=exp(πi/3), choosing m=1 and k=(2,1) gives d=4 and total size five with modified order three, so the wider bound includes additional cases.",
+    "preparer": "site-publication-51866050797a9cb942ae99689ee0b3069c2b6d88",
+    "reviewer": "site-review-sQ5Vd9jagpUHq13oWRrb3lp8mDrvFe_XBa23wciR_ns",
+    "source_sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223",
+    "target_digest": "16743b7bdc9ff50b3605a0422d57e2d0e94f7ef25d3e5cf192935232bd105363"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven M. Flores",
+      "Eveliina Peltola"
+    ],
+    "locator": "§1.D, p. 9, (1.48)–(1.54), paragraph beginning “We expect that if max ς ...”.",
+    "path": "README.md",
+    "prior_credit": "Flores and Peltola establish the local relations in Proposition 1.3 and generation under the strict total-strand bound in Theorem 1.1(1). On p. 9 they propose a dimension argument for completeness in that range. The ordinary all-ones case follows from the standard Temperley–Lieb presentation, as observed on p. 8.",
+    "revision": "51866050797a9cb942ae99689ee0b3069c2b6d88",
+    "sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223"
+  },
+  "source_digest": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223",
+  "sources": {
+    "README.md": {
+      "sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The defining relations of the ordinary Temperley–Lieb algebra. -/\ndef FloresPeltolaValenced.tlRel (n : ℕ) (ν : ℂ)\n    (x y : FreeAlgebra ℂ (Fin (n - 1))) : Prop :=\n  (∃ i : Fin (n - 1),\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ i ∧ y = ν • FreeAlgebra.ι ℂ i) ∨\n  (∃ i j : Fin (n - 1), (i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ j * FreeAlgebra.ι ℂ i ∧\n    y = FreeAlgebra.ι ℂ i) ∨\n  (∃ i j : Fin (n - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n    x = FreeAlgebra.ι ℂ i * FreeAlgebra.ι ℂ j ∧\n    y = FreeAlgebra.ι ℂ j * FreeAlgebra.ι ℂ i)\n\nabbrev FloresPeltolaValenced.TL (n : ℕ) (ν : ℂ) :=\n  RingQuot (FloresPeltolaValenced.tlRel n ν)\n\nnoncomputable def FloresPeltolaValenced.tlGen (n : ℕ) (ν : ℂ) (i : ℕ) :\n    FloresPeltolaValenced.TL n ν :=\n  if h : 1 ≤ i ∧ i < n then\n    RingQuot.mkAlgHom ℂ (FloresPeltolaValenced.tlRel n ν)\n      (FreeAlgebra.ι ℂ ⟨i - 1, by omega⟩)\n  else 0\n\n/-- The Laurent polynomial for the quantum integer. -/\nnoncomputable def FloresPeltolaValenced.qint (q : ℂ) (k : ℕ) : ℂ :=\n  ∑ j ∈ Finset.range k, q ^ ((k : ℤ) - 1 - 2 * (j : ℤ))\n\nnoncomputable def FloresPeltolaValenced.pbar (q : ℂ) : ℕ∞ :=\n  if q = 1 ∨ q = -1 then ⊤ else\n    if orderOf (q ^ 2) = 0 then ⊤ else (orderOf (q ^ 2) : ℕ∞)\n\n/-- Two entries of size one separate successive specified sizes. -/\ndef FloresPeltolaValenced.sizes (m : ℕ) (k : Fin (m + 1) → ℕ) : List ℕ :=\n  List.ofFn fun i : Fin (3 * m + 1) =>\n    if i.val % 3 = 0 then k ⟨i.val / 3, by omega⟩ else 1\n\nnoncomputable def FloresPeltolaValenced.projector (q : ℂ) (n offset size : ℕ) :\n    FloresPeltolaValenced.TL n (-q - q⁻¹) :=\n  Nat.rec 1 (fun k p => p +\n    (FloresPeltolaValenced.qint q k / FloresPeltolaValenced.qint q (k + 1)) •\n    (p * FloresPeltolaValenced.tlGen n (-q - q⁻¹) (offset + k) * p)) size\n\nnoncomputable def FloresPeltolaValenced.composite (q : ℂ) (σ : List ℕ) :\n    FloresPeltolaValenced.TL σ.sum (-q - q⁻¹) :=\n  ((List.range σ.length).map fun i =>\n    FloresPeltolaValenced.projector q σ.sum (σ.take i).sum (σ[i]?.getD 0)).prod\n\n/-- The four relation families for the abstract valenced presentation. -/\nnoncomputable def FloresPeltolaValenced.valencedRel (q : ℂ) (σ : List ℕ)\n    (x y : FreeAlgebra ℂ (Fin (σ.length - 1))) : Prop :=\n  let u : Fin (σ.length - 1) → FreeAlgebra ℂ (Fin (σ.length - 1)) := FreeAlgebra.ι ℂ\n  let s := fun i : ℕ => σ[i]?.getD 0\n  let quantumInteger := FloresPeltolaValenced.qint q\n  (∃ i j : Fin (σ.length - 1), (i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    s i.val = 1 ∧ s (i.val + 1) = 1 ∧\n    x = u i * u j * u i ∧ y = u i) ∨\n  (∃ i j : Fin (σ.length - 1), i.val + 1 = j.val ∧\n    s i.val = 1 ∧ s (j.val + 1) = 1 ∧\n    x = u i * u j * u i - u j * u i * u j ∧\n    y = (1 / (quantumInteger (s j.val)) ^ 2) • (u i - u j)) ∨\n  (∃ i : Fin (σ.length - 1),\n    let r := max (s i.val) (s (i.val + 1))\n    x = u i * u i ∧ y = (-(quantumInteger (r + 1) / quantumInteger r)) • u i) ∨\n  (∃ i j : Fin (σ.length - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n    x = u i * u j ∧ y = u j * u i)\n\nabbrev FloresPeltolaValenced.Presentation (q : ℂ) (σ : List ℕ) :=\n  RingQuot (FloresPeltolaValenced.valencedRel q σ)\n\n/-- The existence of a unital complex algebra isomorphism onto the projector corner. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℂ, q ≠ 0 → ∀ (m : ℕ) (k : Fin (m + 1) → ℕ),\n    (∀ i, 0 < k i ∧ (k i : ℕ∞) < FloresPeltolaValenced.pbar q) →\n    let σ := FloresPeltolaValenced.sizes m k\n    let p := FloresPeltolaValenced.composite q σ\n    ∃ f : FloresPeltolaValenced.Presentation q σ →ₗ[ℂ]\n        FloresPeltolaValenced.TL σ.sum (-q - q⁻¹),\n      f 1 = p ∧\n      Function.Injective f ∧\n      (∀ a b, f (a * b) = f a * f b) ∧\n      (∀ z, (∃ a, f a = z) ↔ ∃ t, p * t * p = z)\n",
+    "state": "preparing",
+    "target_digest": "16743b7bdc9ff50b3605a0422d57e2d0e94f7ef25d3e5cf192935232bd105363"
+  },
+  "target_id": "proposition"
+}
