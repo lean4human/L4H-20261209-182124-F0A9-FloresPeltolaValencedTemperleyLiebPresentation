@@ -24,6 +24,30 @@
           "value": "这一同构将把该多指标族的图代数识别为由四类显式关系定义的商代数，涵盖盒大小满足界限的单位根参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The exceptional q=±1 have infinite modified bound. The zero-insertion case has one positive box and no generators. At a finite order the coefficient numerator may vanish, and the divisors at admissible box sizes remain nonzero.",
+        "correspondence": {
+          "conclusion": "A complex-linear and multiplicative injection maps the domain unit to the composite projector and has image exactly the corner. Such an injection is equivalent to the requested unital complex algebra isomorphism.",
+          "correspondence": "One-based generator labels correspond to Fin indices shifted by one. The ordinary and valenced relations match their paper counterparts, and the Laurent quantum integers give the required specialization.",
+          "definitions": "Equations (1.6)–(1.8) define the ordinary presentation, (1.13)–(1.15) set the parameter conventions, (1.23) gives the projector recursion and (1.27)–(1.30) give the sizes and corner.",
+          "hypotheses": "The input consists of a nonzero complex q and arbitrary positive prescribed sizes with two ones inserted in each gap. Each prescribed size is strictly below the modified order threshold.",
+          "reviewer": "site-review-sQ5Vd9jagpUHq13oWRrb3lp8mDrvFe_XBa23wciR_ns",
+          "scope": "The p. 9 conjecture concerns the specific sequence family and the existence of an isomorphism. The p. 8 Conjecture 1.2 concerns the proposed generators for general sequences. The strict total-strand bound is used for the published generation theorem.",
+          "source_statement": "The frozen statement captures the expectation on p. 9 of arXiv:1811.12364v2, §1.D, from (1.48) through (1.54) and the isomorphism sentence immediately after the specialization."
+        },
+        "dependencies": "The mathematical correspondence uses the ordinary Temperley–Lieb diagram presentation, the quantum integer identities and Jones–Wenzl projector recursion. The Lean statement uses Mathlib’s free algebra, ring quotient and linear map constructions.",
+        "domains": "Parameters and scalars lie in the complex numbers. Sizes, offsets and sequence lengths are natural numbers and the order bound lies in the extended naturals.",
+        "evidence": {
+          "audit_sha256": "1ee693f2bbfd01e9bacefdcf6453937d1a453a9cf1b3c80ac03c58dad7e3ed51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc3ea9d48207b00047bb519e1bd4de1a534c3fe840ef3c090043b8b88d178c14"
+        },
+        "nonvacuity": "The instance q=1 and k=(1) meets all conditions. For q=exp(πi/3), choosing m=1 and k=(2,1) gives d=4 and total size five with modified order three, so the wider bound includes additional cases.",
+        "preparer": "site-publication-51866050797a9cb942ae99689ee0b3069c2b6d88",
+        "reviewer": "site-review-sQ5Vd9jagpUHq13oWRrb3lp8mDrvFe_XBa23wciR_ns",
+        "source_sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223",
+        "target_digest": "16743b7bdc9ff50b3605a0422d57e2d0e94f7ef25d3e5cf192935232bd105363"
+      },
       "source": {
         "authors": [
           "Steven M. Flores",
@@ -35,7 +59,7 @@
         "revision": "51866050797a9cb942ae99689ee0b3069c2b6d88",
         "sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16743b7bdc9ff50b3605a0422d57e2d0e94f7ef25d3e5cf192935232bd105363"
     }
   }
