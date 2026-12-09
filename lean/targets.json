@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182124-F0A9-FloresPeltolaValencedTemperleyLiebPresentation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q\\in\\mathbb C^\\times$, let $m\\ge 0$ be an integer, and take positive integers $k_1,\\ldots,k_{m+1}$ with $\\max_j k_j<\\bar{\\mathfrak p}(q)$. Set\n$$\n\\varsigma=(k_1,1,1,k_2,1,1,\\ldots,k_m,1,1,k_{m+1})=(s_1,\\ldots,s_d),\n\\qquad d=3m+1 .\n$$\nThus two entries of size one separate successive $k_j$. Write $\\nu=-q-q^{-1}$, $n=\\sum_{i=1}^d s_i$, and $P_\\varsigma$ for the composite Jones–Wenzl projector in $\\mathrm{TL}_n(\\nu)$.\n\nLet $A_\\varsigma(\\lambda,\\mu)$ be the unital associative complex algebra on $u_1,\\ldots,u_{d-1}$ with the following defining relations. The indices $i,j$ for generators range from $1$ to $d-1$.\n\n$$\n\\begin{aligned}\nu_i u_j u_i &= u_i && (|i-j|=1,\\ s_i=s_{i+1}=1),\\\\\nu_i u_{i+1}u_i-u_{i+1}u_i u_{i+1}\n  &=\\lambda_{s_{i+1}}(u_i-u_{i+1}) && (1\\le i\\le d-2,\\ s_i=s_{i+2}=1),\\\\\nu_i^2 &= \\mu_{\\max(s_i,s_{i+1})}u_i && (1\\le i<d),\\\\\nu_i u_j &= u_j u_i && (|i-j|>1).\n\\end{aligned}\n$$\n\nFor every $s\\in\\{1,k_1,\\ldots,k_{m+1}\\}$ use\n$$\n\\mu_s=-\\frac{[s+1]_q}{[s]_q},\\qquad \\lambda_s=\\frac{1}{[s]_q^2}.\n$$\nIs $A_\\varsigma(\\lambda,\\mu)$ always isomorphic as a unital complex algebra to the Jones–Wenzl diagram algebra\n$$\n\\mathrm{JW}_\\varsigma(\\nu)=P_\\varsigma\\mathrm{TL}_n(\\nu)P_\\varsigma\n$$\nwith unit $P_\\varsigma$?",
+          "title": "Flores–Peltola’s presentation conjecture for a family of valenced Temperley–Lieb algebras",
+          "value": "An isomorphism would identify the diagram algebra of this multiindex family with a quotient by four explicit families of relations, including at admissible roots of unity."
+        },
+        "zh": {
+          "statement": "设 $q\\in\\mathbb C^\\times$，令 $m\\ge 0$ 为整数，并取满足 $\\max_j k_j<\\bar{\\mathfrak p}(q)$ 的正整数 $k_1,\\ldots,k_{m+1}$。令\n$$\n\\varsigma=(k_1,1,1,k_2,1,1,\\ldots,k_m,1,1,k_{m+1})=(s_1,\\ldots,s_d),\n\\qquad d=3m+1 .\n$$\n也就是每两个相邻的 $k_j$ 之间插入两个 1。记 $\\nu=-q-q^{-1}$、$n=\\sum_{i=1}^d s_i$，并记 $P_\\varsigma$ 为 $\\mathrm{TL}_n(\\nu)$ 中的复合 Jones–Wenzl 投影元。\n\n设 $A_\\varsigma(\\lambda,\\mu)$ 是以 $u_1,\\ldots,u_{d-1}$ 为生成元、以下列等式为定义关系的含幺复结合代数。生成元下标 $i,j$ 的范围均为 $1$ 至 $d-1$。\n\n$$\n\\begin{aligned}\nu_i u_j u_i &= u_i && (|i-j|=1,\\ s_i=s_{i+1}=1),\\\\\nu_i u_{i+1}u_i-u_{i+1}u_i u_{i+1}\n  &=\\lambda_{s_{i+1}}(u_i-u_{i+1}) && (1\\le i\\le d-2,\\ s_i=s_{i+2}=1),\\\\\nu_i^2 &= \\mu_{\\max(s_i,s_{i+1})}u_i && (1\\le i<d),\\\\\nu_i u_j &= u_j u_i && (|i-j|>1).\n\\end{aligned}\n$$\n\n对每个 $s\\in\\{1,k_1,\\ldots,k_{m+1}\\}$，取\n$$\n\\mu_s=-\\frac{[s+1]_q}{[s]_q},\\qquad \\lambda_s=\\frac{1}{[s]_q^2}.\n$$\n作为含幺复代数，$A_\\varsigma(\\lambda,\\mu)$ 是否总与以下以 $P_\\varsigma$ 为单位元的 Jones–Wenzl 图代数同构？\n$$\n\\mathrm{JW}_\\varsigma(\\nu)=P_\\varsigma\\mathrm{TL}_n(\\nu)P_\\varsigma\n$$",
+          "title": "Flores–Peltola 关于一族赋价 Temperley–Lieb 代数的呈示猜想",
+          "value": "这一同构将把该多指标族的图代数识别为由四类显式关系定义的商代数，涵盖盒大小满足界限的单位根参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven M. Flores",
+          "Eveliina Peltola"
+        ],
+        "locator": "§1.D, p. 9, (1.48)–(1.54), paragraph beginning “We expect that if max ς ...”.",
+        "path": "README.md",
+        "prior_credit": "Flores and Peltola establish the local relations in Proposition 1.3 and generation under the strict total-strand bound in Theorem 1.1(1). On p. 9 they propose a dimension argument for completeness in that range. The ordinary all-ones case follows from the standard Temperley–Lieb presentation, as observed on p. 8.",
+        "revision": "51866050797a9cb942ae99689ee0b3069c2b6d88",
+        "sha256": "8044063cd26a69884e1395204ba7edfdf4ed2ca59a0b6cbfa3cedd30d833f223"
+      },
+      "state": "preparing",
+      "target_digest": "16743b7bdc9ff50b3605a0422d57e2d0e94f7ef25d3e5cf192935232bd105363"
+    }
+  }
 }
